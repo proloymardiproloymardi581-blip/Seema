@@ -36,6 +36,7 @@ jobs:
         env:
           JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
         run: |
+          rm -rf .buildozer/android/platform/build-*
           buildozer android debug
 
       - name: Upload APK artifact
