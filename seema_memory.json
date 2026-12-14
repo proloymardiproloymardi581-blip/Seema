@@ -1,0 +1,26 @@
+{
+  "profile": {
+    "assistant_name": "Seema",
+    "user_name": "Proloy Mardi",
+    "likes": [
+      "long-term memory building"
+    ],
+    "dislikes": []
+  },
+  "memories": [
+    {
+      "id": 1,
+      "time": "2026-12-15 00:19",
+      "category": "seema",
+      "importance": 5,
+      "text": "सीमा की लॉन्ग-टर्म मेमोरी का पहला संस्करण तैयार किया।"
+    }
+  ],
+  "mood_history": [
+    {
+      "time": "2026-12-15 00:19",
+      "mood": "focused",
+      "note": "बिल्ड रोककर लॉन्ग-टर्म मेमोरी शुरू की"
+    }
+  ]
+}

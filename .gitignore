@@ -3,3 +3,7 @@ bin/
 __pycache__/
 *.pyc
 *.bak
+memory.json
+__pycache__/
+*.pyc
+.env
