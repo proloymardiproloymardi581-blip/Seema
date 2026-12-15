@@ -37,6 +37,8 @@ jobs:
           JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
         run: |
           rm -rf .buildozer/android/platform/build-*
+          PY_SITE=$(python3 -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")
+          printf "import urllib.request\nif not hasattr(urllib.request, 'FancyURLopener'):\n    class _FancyURLopener(urllib.request.URLopener):\n        pass\n    urllib.request.FancyURLopener = _FancyURLopener\n" > "$PY_SITE/sitecustomize.py"
           buildozer android debug
 
       - name: Upload APK artifact
