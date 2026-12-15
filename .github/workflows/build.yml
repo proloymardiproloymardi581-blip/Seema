@@ -36,11 +36,17 @@ jobs:
         env:
           JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
         run: |
-          rm -rf .buildozer/android/platform/build-*
-          PY_SITE=$(python3 -c "import sysconfig; print(sysconfig.get_paths()['purelib'])")
-          printf "import urllib.request\nif not hasattr(urllib.request, 'FancyURLopener'):\n    class _FancyURLopener(urllib.request.URLopener):\n        pass\n    urllib.request.FancyURLopener = _FancyURLopener\n" > "$PY_SITE/sitecustomize.py"
+          rm -rf .buildozer/android/platform/build-* _pypatch
+          mkdir -p _pypatch
+          cat <<'PYEOF' > _pypatch/sitecustomize.py
+import urllib.request
+if not hasattr(urllib.request, "FancyURLopener"):
+    class _FancyURLopener(urllib.request.URLopener):
+        pass
+    urllib.request.FancyURLopener = _FancyURLopener
+PYEOF
+          export PYTHONPATH="$PWD/_pypatch:${PYTHONPATH:-}"
           buildozer android debug
-
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
